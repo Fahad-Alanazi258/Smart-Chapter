@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartChapter - تسجيل الدخول وإنشاء حساب">
+    <title>تسجيل الدخول | SmartChapter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- خلفية الصفحة -->
+    <div class="bg-animation"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">📘</div>
+                SmartChapter
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">الرئيسية</a></li>
+                <li><a href="/app">ابدأ التحليل</a></li>
+                <li><a href="/bank">بنك الأسئلة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم تسجيل الدخول والحساب -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-wrapper">
+
+                <!-- الجهة الجانبية -->
+                <div class="auth-decoration">
+                    <div class="auth-deco-content">
+                        <div class="auth-deco-icon">📘</div>
+                        <h3>SmartChapter</h3>
+                        <p>حوّل محتواك الأكاديمي إلى أداة مذاكرة ذكية بالذكاء الاصطناعي</p>
+                        <div class="auth-deco-features">
+                            <div class="auth-deco-feature">
+                                <span><i class="fa-solid fa-robot"></i></span>
+                                <span>تحليل ذكي بالـ AI</span>
+                            </div>
+                            <div class="auth-deco-feature">
+                                <span><i class="fa-solid fa-list-check"></i></span>
+                                <span>أسئلة متنوعة تلقائية</span>
+                            </div>
+                            <div class="auth-deco-feature">
+                                <span><i class="fa-solid fa-floppy-disk"></i></span>
+                                <span>بنك أسئلة خاص بك</span>
+                            </div>
+                            <div class="auth-deco-feature">
+                                <span><i class="fa-solid fa-clipboard-list"></i></span>
+                                <span>ملخصات احترافية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة الدخول والتسجيل -->
+                <div class="auth-card">
+                    <!-- أزرار التبديل -->
+                    <div class="auth-header">
+                        <div class="auth-toggle">
+                            <button class="auth-toggle-btn active" id="loginToggle" onclick="switchTo('login')">
+                                تسجيل الدخول
+                            </button>
+                            <button class="auth-toggle-btn" id="registerToggle" onclick="switchTo('register')">
+                                إنشاء حساب
+                            </button>
+                            <div class="auth-toggle-slider" id="toggleSlider"></div>
+                        </div>
+                    </div>
+
+                    <!-- نموذج تسجيل الدخول -->
+                    <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="auth-icon"><span><i class="fa-solid fa-lock"></i></span></div>
+                        <h2 class="auth-title">مرحباً بعودتك!</h2>
+                        <p class="auth-subtitle">سجّل دخولك للوصول لبنك أسئلتك</p>
+
+                        <div class="auth-field">
+                            <label for="loginEmail">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" id="loginEmail" placeholder="example@email.com" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="loginPassword">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required minlength="6" autocomplete="current-password">
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginPassword', this)"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="loginError" class="auth-error"></div>
+
+                        <button type="submit" class="btn btn-primary auth-submit" id="loginBtn">
+                            <span class="btn-text">تسجيل الدخول</span>
+                            <span class="btn-loader" style="display:none;"></span>
+                        </button>
+
+                        <p class="auth-switch">
+                            ليس لديك حساب؟
+                            <a href="#" onclick="switchTo('register'); return false;">أنشئ حساب جديد</a>
+                        </p>
+                    </form>
+
+                    <!-- نموذج إنشاء الحساب -->
+                    <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="auth-icon"><span><i class="fa-solid fa-rocket"></i></span></div>
+                        <h2 class="auth-title">انضم إلينا</h2>
+                        <p class="auth-subtitle">أنشئ حسابك وابدأ رحلة المذاكرة الذكية</p>
+
+                        <div class="auth-field">
+                            <label for="registerName">الاسم الكامل</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" id="registerName" placeholder="أدخل اسمك" required minlength="2" autocomplete="name">
+                            </div>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerEmail">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" id="registerEmail" placeholder="example@email.com" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerPassword">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="registerPassword" placeholder="6 أحرف على الأقل" required minlength="6" autocomplete="new-password">
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('registerPassword', this)"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerPasswordConfirm">تأكيد كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="registerPasswordConfirm" placeholder="أعد كتابة كلمة المرور" required minlength="6" autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div id="registerError" class="auth-error"></div>
+
+                        <button type="submit" class="btn btn-primary auth-submit" id="registerBtn">
+                            <span class="btn-text">إنشاء الحساب</span>
+                            <span class="btn-loader" style="display:none;"></span>
+                        </button>
+
+                        <p class="auth-switch">
+                            لديك حساب بالفعل؟
+                            <a href="#" onclick="switchTo('login'); return false;">سجّل دخولك</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

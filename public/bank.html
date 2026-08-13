@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartChapter - بنك الأسئلة المحفوظة">
+    <title>بنك الأسئلة | SmartChapter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- خلفية الصفحة -->
+    <div class="bg-animation"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">📘</div>
+                SmartChapter
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">الرئيسية</a></li>
+                <li><a href="/app">ابدأ التحليل</a></li>
+                <li><a href="/bank" class="active">بنك الأسئلة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم بنك الأسئلة -->
+    <section class="bank-section">
+        <div class="container">
+            <div class="bank-header">
+                <div>
+                    <h2 style="font-size: 1.8rem; font-weight: 800;"><i class="fa-solid fa-database"></i> بنك الأسئلة</h2>
+                    <p style="color: var(--text-secondary); margin-top: 4px;">جميع الأسئلة المحفوظة في مكان واحد</p>
+                </div>
+                <a href="/app" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> تحليل جديد
+                </a>
+            </div>
+
+            <!-- قائمة بنوك الأسئلة -->
+            <div class="bank-grid" id="bankGrid"></div>
+
+            <!-- حالة عدم وجود بيانات -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon"><i class="fa-solid fa-inbox"></i></div>
+                <h3>لا توجد أسئلة محفوظة بعد</h3>
+                <p>ابدأ بتحليل ملف وحفظ الأسئلة المولّدة في بنك الأسئلة</p>
+                <a href="/app" class="btn btn-primary">
+                    <i class="fa-solid fa-rocket"></i> ابدأ التحليل
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة التفاصيل -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal bank-detail-modal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h3 id="detailTitle" style="font-size: 1.3rem;"></h3>
+                <button class="btn btn-secondary btn-sm" onclick="closeDetailModal()"><i class="fa-solid fa-xmark"></i> إغلاق</button>
+            </div>
+            <div id="detailSummary" style="margin-bottom: 24px;"></div>
+            <div id="detailQuestions"></div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <h3><i class="fa-solid fa-trash-can"></i> تأكيد الحذف</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">هل أنت متأكد من حذف بنك الأسئلة هذا؟ لا يمكن
+                التراجع عن هذا الإجراء.</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger btn-sm" id="confirmDeleteBtn"><i class="fa-solid fa-trash-can"></i> حذف</button>
+                <button class="btn btn-secondary btn-sm" onclick="closeDeleteModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكان إشعارات التنبيه -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- آخر الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <p><span>SmartChapter</span> | مشروع تخرج طلاب جامعة الحدود الشمالية</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/bank.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartChapter - حوّل محتواك الأكاديمي إلى أسئلة وملخصات ذكية باستخدام الذكاء الاصطناعي">
+    <title>SmartChapter | ذاكر بذكاء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- خلفية الصفحة -->
+    <div class="bg-animation"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+               <div class="logo-icon">📘</div>
+                SmartChapter
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/" class="active">الرئيسية</a></li>
+                <li><a href="/app">ابدأ التحليل</a></li>
+                <li><a href="/bank">بنك الأسئلة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- واجهة البداية -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-center">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    مدعوم بـ GROQ
+                </div>
+                <h1>حوّل أي <span>شابتر</span> إلى<br>أسئلة اختبارية <span>ذكية</span></h1>
+                <p>
+                    ارفع ملف PDF أو Word واحصل فوراً على أسئلة اختيار من متعدد، صح وخطأ، 
+                    مقالية، وملخص  — كل شيء بالذكاء الاصطناعي.
+                </p>
+                <div class="btn-group hero-btns">
+                    <a href="/app" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-rocket"></i> ابدأ التحليل 
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-lg">
+                        اكتشف المميزات
+                    </a>
+                </div>
+            </div>
+
+            <!-- توضيح فكرة عمل المنصة -->
+            <div class="hero-flow">
+                <!-- جهة الإدخال: بطاقة الملف -->
+                <div class="flow-card flow-input">
+                    <div class="flow-card-glow flow-glow-purple"></div>
+                    <div class="flow-card-inner">
+                        <div class="flow-doc-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h4>شابتر الملف</h4>
+                        <div class="flow-doc-lines">
+                            <div class="flow-line" style="width: 90%"></div>
+                            <div class="flow-line" style="width: 75%"></div>
+                            <div class="flow-line" style="width: 85%"></div>
+                            <div class="flow-line" style="width: 60%"></div>
+                            <div class="flow-line short" style="width: 45%"></div>
+                        </div>
+                        <div class="flow-file-badge">
+                            <span class="flow-file-type">PDF</span>
+                            <span class="flow-file-size">2.58 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الوسط: معالجة الذكاء الاصطناعي -->
+                <div class="flow-center">
+                    <div class="flow-connector flow-connector-right">
+                        <div class="flow-dot"></div>
+                        <div class="flow-dot"></div>
+                        <div class="flow-dot"></div>
+                    </div>
+                    <div class="flow-ai-orb">
+                        <div class="flow-ai-ring"></div>
+                        <div class="flow-ai-ring flow-ai-ring-2"></div>
+                        <div class="flow-ai-icon">✦</div>
+                    </div>
+                    <span class="flow-ai-label">GROQ AI</span>
+                    <div class="flow-connector flow-connector-left">
+                        <div class="flow-dot"></div>
+                        <div class="flow-dot"></div>
+                        <div class="flow-dot"></div>
+                    </div>
+                </div>
+
+                <!-- جهة الإخراج: بطاقات النتائج -->
+                <div class="flow-results">
+                    <div class="flow-card flow-result flow-result-1">
+                        <div class="flow-card-glow flow-glow-cyan"></div>
+                        <div class="flow-card-inner">
+                            <div class="flow-result-header">
+                                <div class="flow-result-icon fr-purple">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </div>
+                                <div>
+                                    <strong>اختيار متعدد</strong>
+                                    <span class="flow-result-count">12 سؤال</span>
+                                </div>
+                            </div>
+                            <div class="flow-mini-choices">
+                                <div class="flow-choice correct">أ</div>
+                                <div class="flow-choice">ب</div>
+                                <div class="flow-choice">ج</div>
+                                <div class="flow-choice">د</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-card flow-result flow-result-2">
+                        <div class="flow-card-glow flow-glow-green"></div>
+                        <div class="flow-card-inner">
+                            <div class="flow-result-header">
+                                <div class="flow-result-icon fr-green">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div>
+                                    <strong>صح وخطأ</strong>
+                                    <span class="flow-result-count">8 أسئلة</span>
+                                </div>
+                            </div>
+                            <div class="flow-tf-pills">
+                                <span class="flow-pill pill-true">صح ✓</span>
+                                <span class="flow-pill pill-false">خطأ ✗</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-card flow-result flow-result-3">
+                        <div class="flow-card-glow flow-glow-pink"></div>
+                        <div class="flow-card-inner">
+                            <div class="flow-result-header">
+                                <div class="flow-result-icon fr-pink">
+                                    <i class="fa-solid fa-file-pen"></i>
+                                </div>
+                                <div>
+                                    <strong>أسئلة مقالية</strong>
+                                    <span class="flow-result-count">5 أسئلة</span>
+                                </div>
+                            </div>
+                            <div class="flow-essay-lines">
+                                <div class="flow-eline"></div>
+                                <div class="flow-eline"></div>
+                                <div class="flow-eline short"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <div class="section-label">المميزات</div>
+                <h2>كل ما تحتاجه <span>للتفوق</span></h2>
+                <p>أدوات ذكية مصممة خصيصاً لمساعدة الطلاب</p>
+            </div>
+
+            <!-- الميزة الأساسية: محرك الذكاء الاصطناعي -->
+            <div class="feat-hero">
+                <div class="feat-hero-bg">
+                    <div class="feat-mesh feat-mesh-1"></div>
+                    <div class="feat-mesh feat-mesh-2"></div>
+                    <div class="feat-mesh feat-mesh-3"></div>
+                </div>
+                <div class="feat-hero-content">
+                    <div class="feat-hero-badge">
+                        <i class="fa-solid fa-bolt"></i>
+                        مدعوم بالذكاء الاصطناعي
+                    </div>
+                    <h3>محرك <span>GROQ</span></h3>
+                    <p>يفهم المحتوى الأكاديمي بعمق ويولّد أسئلة تختبر الفهم الحقيقي — وليس مجرد نسخ ولصق من النص</p>
+                    <div class="feat-hero-chips">
+                        <div class="feat-chip">
+                            <i class="fa-solid fa-brain"></i>
+                            فهم السياق
+                        </div>
+                        <div class="feat-chip">
+                            <i class="fa-solid fa-bullseye"></i>
+                            دقة عالية
+                        </div>
+                        <div class="feat-chip">
+                            <i class="fa-solid fa-globe"></i>
+                            عربي + إنجليزي
+                        </div>
+                    </div>
+                </div>
+                <div class="feat-hero-visual">
+                    <div class="feat-orb">
+                        <div class="feat-orb-ring"></div>
+                        <div class="feat-orb-ring feat-orb-ring-2"></div>
+                        <div class="feat-orb-core">✦</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة المميزات -->
+            <div class="feat-grid">
+                <!-- أسئلة اختيار من متعدد -->
+                <div class="feat-card" data-accent="purple">
+                    <div class="feat-card-icon fc-purple">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3>اختيار من متعدد</h3>
+                    <p>أسئلة MCQ بأربع خيارات مع الإجابة الصحيحة</p>
+                    <div class="feat-card-demo">
+                        <div class="feat-opt correct">
+                            <span class="feat-opt-letter">أ</span>
+                            <span>الإجابة الصحيحة</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="feat-opt">
+                            <span class="feat-opt-letter">ب</span>
+                            <span>خيار آخر</span>
+                        </div>
+                        <div class="feat-opt">
+                            <span class="feat-opt-letter">ج</span>
+                            <span>خيار ثالث</span>
+                        </div>
+                    </div>
+                    <div class="feat-card-num">12<small>سؤال</small></div>
+                </div>
+
+                <!-- أسئلة صح وخطأ -->
+                <div class="feat-card" data-accent="green">
+                    <div class="feat-card-icon fc-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3>صح وخطأ</h3>
+                    <p>عبارات دقيقة مع بيان الحكم وتوضيح السبب</p>
+                    <div class="feat-card-demo">
+                        <div class="feat-tf-row">
+                            <span class="feat-tf-badge tf-yes">صح ✓</span>
+                            <span class="feat-tf-text">الذكاء الاصطناعي يفهم السياق</span>
+                        </div>
+                        <div class="feat-tf-row">
+                            <span class="feat-tf-badge tf-no">خطأ ✗</span>
+                            <span class="feat-tf-text">الأسئلة عشوائية بالكامل</span>
+                        </div>
+                    </div>
+                    <div class="feat-card-num">8<small>أسئلة</small></div>
+                </div>
+
+                <!-- أسئلة مقالية -->
+                <div class="feat-card" data-accent="pink">
+                    <div class="feat-card-icon fc-pink">
+                        <i class="fa-solid fa-pen-fancy"></i>
+                    </div>
+                    <h3>أسئلة مقالية</h3>
+                    <p>أسئلة مفتوحة تحتاج تحليل وتفكير عميق</p>
+                    <div class="feat-card-demo">
+                        <div class="feat-essay-q">ناقش تأثير الذكاء الاصطناعي على التعليم الحديث...</div>
+                        <div class="feat-essay-hint">
+                            <i class="fa-solid fa-eye"></i>
+                            إجابة نموذجية متاحة
+                        </div>
+                    </div>
+                    <div class="feat-card-num">5<small>أسئلة</small></div>
+                </div>
+
+                <!-- الملخص -->
+                <div class="feat-card" data-accent="cyan">
+                    <div class="feat-card-icon fc-cyan">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <h3>ملخصات ذكية</h3>
+                    <p>ملخص منظم يستخرج أهم النقاط من المحتوى</p>
+                    <div class="feat-card-demo">
+                        <div class="feat-sum-item">
+                            <div class="feat-sum-dot"></div>
+                            <div class="feat-sum-line" style="width:85%"></div>
+                        </div>
+                        <div class="feat-sum-item">
+                            <div class="feat-sum-dot"></div>
+                            <div class="feat-sum-line" style="width:72%"></div>
+                        </div>
+                        <div class="feat-sum-item">
+                            <div class="feat-sum-dot"></div>
+                            <div class="feat-sum-line" style="width:60%"></div>
+                        </div>
+                    </div>
+                    <div class="feat-card-num">∞<small>نقاط</small></div>
+                </div>
+            </div>
+
+            <!-- بانر بنك الأسئلة -->
+            <div class="feat-bank">
+                <div class="feat-bank-content">
+                    <div class="feat-bank-icon">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <div>
+                        <h3>بنك أسئلتك الخاص</h3>
+                        <p>احفظ كل الأسئلة في حسابك الشخصي — ارجع لها في أي وقت من أي جهاز</p>
+                    </div>
+                </div>
+                <div class="feat-bank-stats">
+                    <div class="feat-stat">
+                        <div class="feat-stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span>حساب آمن</span>
+                    </div>
+                    <div class="feat-stat-divider"></div>
+                    <div class="feat-stat">
+                        <div class="feat-stat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <span>أي جهاز</span>
+                    </div>
+                    <div class="feat-stat-divider"></div>
+                    <div class="feat-stat">
+                        <div class="feat-stat-icon"><i class="fa-solid fa-infinity"></i></div>
+                        <span>بلا حدود</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف يشتغل الموقع -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <div class="section-label">كيف يعمل؟</div>
+                <h2>ثلاث خطوات <span>فقط</span></h2>
+            </div>
+            <div class="steps-timeline">
+                <div class="steps-line"></div>
+                <div class="step-card">
+                    <div class="step-circle">
+                        <span class="step-number">1</span>
+                        <i class="fa-solid fa-cloud-arrow-up step-fa-icon"></i>
+                    </div>
+                    <h3>ارفع ملفك</h3>
+                    <p>PDF أو Word حتى 10 ميجابايت</p>
+                    <div class="step-badge">
+                        <i class="fa-solid fa-file"></i>
+                        PDF, DOCX
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-circle step-circle-ai">
+                        <span class="step-number">2</span>
+                        <i class="fa-solid fa-bolt step-fa-icon"></i>
+                    </div>
+                    <h3>التحليل بالـ AI</h3>
+                    <p>GROQ يفهم المحتوى ويولّد الأسئلة</p>
+                    <div class="step-badge step-badge-ai">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        تحليل ذكي
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-circle step-circle-success">
+                        <span class="step-number">3</span>
+                        <i class="fa-solid fa-graduation-cap step-fa-icon"></i>
+                    </div>
+                    <h3>ذاكر واحفظ</h3>
+                    <p>تدرّب على الأسئلة واحفظها في بنكك</p>
+                    <div class="step-badge step-badge-success">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        حفظ تلقائي
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- زر البدء -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h2>جاهز تذاكر <span>بذكاء</span>؟</h2>
+                <p>حوّل شابتراتك إلى أداة مذاكرة</p>
+                <a href="/app" class="btn btn-primary btn-lg"><i class="fa-solid fa-rocket"></i> ابدأ الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- آخر الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+                        SmartChapter
+                    </a>
+                    <p>مشروع تخرج طلاب جامعة الحدود الشمالية - فكرة المشروع لتحويل المحتوى الأكاديمي إلى أدوات مذاكرة</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <a href="/">الرئيسية</a>
+                    <a href="/app">ابدأ التحليل</a>
+                    <a href="/bank">بنك الأسئلة</a>
+                    <a href="/auth">تسجيل الدخول</a>
+                </div>
+                <div class="footer-links">
+                    <h4>التقنيات المستخدمة</h4>
+                    <a href="#">GROQ AI</a>
+                    <a href="#">Node.js & Express</a>
+                    <a href="#">MongoDB</a>
+                    <a href="#">JWT Auth</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><span>SmartChapter</span> | مشروع تخرج طلاب جامعة الحدود الشمالية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+</body>
+</html>

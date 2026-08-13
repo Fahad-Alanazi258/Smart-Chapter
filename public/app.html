@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartChapter - ارفع ملفك وحلله بالذكاء الاصطناعي">
+    <title>تحليل المحتوى | SmartChapter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- خلفية الصفحة -->
+    <div class="bg-animation"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">📘</div>
+                SmartChapter
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">الرئيسية</a></li>
+                <li><a href="/app" class="active">ابدأ التحليل</a></li>
+                <li><a href="/bank">بنك الأسئلة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم رفع الملف -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>ارفع ملفك و<span>حلّله</span></h2>
+                <p>اختر ملف PDF أو Word يحتوي على شابتر من مادتك</p>
+            </div>
+
+            <!-- منطقة الرفع -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>اسحب الملف هنا أو اضغط للاختيار</h3>
+                <p>يدعم ملفات PDF و Word (أقصى حجم 10 ميجابايت)</p>
+                <div class="upload-formats">
+                    <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+                    <span><i class="fa-solid fa-file-word"></i> DOCX</span>
+                    <span><i class="fa-solid fa-file-word"></i> DOC</span>
+                </div>
+                <input type="file" id="fileInput" class="file-input" accept=".pdf,.doc,.docx">
+            </div>
+
+            <!-- حالة التحميل -->
+            <div class="loading-container" id="loadingContainer">
+                <div class="loader"></div>
+                <h3 style="margin-bottom: 24px; font-size: 1.3rem;">جاري تحليل المحتوى...</h3>
+                <div class="loading-steps">
+                    <div class="loading-step" id="step1">
+                        <div class="step-icon">1</div>
+                        <span>رفع الملف</span>
+                    </div>
+                    <div class="loading-step" id="step2">
+                        <div class="step-icon">2</div>
+                        <span>استخراج النص</span>
+                    </div>
+                    <div class="loading-step" id="step3">
+                        <div class="step-icon">3</div>
+                        <span>تحليل المحتوى بالذكاء الاصطناعي</span>
+                    </div>
+                    <div class="loading-step" id="step4">
+                        <div class="step-icon">4</div>
+                        <span>توليد الأسئلة والملخص</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نتائج التحليل -->
+            <div class="results-container" id="resultsContainer">
+                <div class="results-header">
+                    <div>
+                        <h2><i class="fa-solid fa-chart-column"></i> نتائج التحليل</h2>
+                        <p style="color: var(--text-secondary); margin-top: 4px;" id="resultFileName"></p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-sm" id="saveBtn" onclick="openSaveModal()">
+                            <i class="fa-solid fa-floppy-disk"></i> حفظ في بنك الأسئلة
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="resetUpload()">
+                            <i class="fa-solid fa-rotate"></i> تحليل ملف جديد
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-stats" id="resultsStats"></div>
+
+                <!-- الأقسام -->
+                <div class="tabs" id="tabs">
+                    <button class="tab-btn active" data-tab="mcq"><i class="fa-solid fa-list-check"></i> اختيار من متعدد</button>
+                    <button class="tab-btn" data-tab="truefalse"><i class="fa-solid fa-circle-check"></i> صح / خطأ</button>
+                    <button class="tab-btn" data-tab="essay"><i class="fa-solid fa-pen-fancy"></i> أسئلة مقالية</button>
+                    <button class="tab-btn" data-tab="summary"><i class="fa-solid fa-clipboard-list"></i> الملخص</button>
+                </div>
+
+                <!-- محتوى الأقسام -->
+                <div class="tab-content active" id="tab-mcq"></div>
+                <div class="tab-content" id="tab-truefalse"></div>
+                <div class="tab-content" id="tab-essay"></div>
+                <div class="tab-content" id="tab-summary"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة الحفظ -->
+    <div class="modal-overlay" id="saveModal">
+        <div class="modal">
+            <h3><i class="fa-solid fa-floppy-disk"></i> حفظ بنك الأسئلة</h3>
+            <div class="form-group">
+                <label>عنوان بنك الأسئلة</label>
+                <input type="text" id="bankTitle" placeholder="مثال: أسئلة الفصل الأول - الرياضيات">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary btn-sm" onclick="saveToBank()"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
+                <button class="btn btn-secondary btn-sm" onclick="closeSaveModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكان إشعارات التنبيه -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- آخر الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <p><span>SmartChapter</span> | مشروع تخرج طلاب جامعة الحدود الشمالية</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
