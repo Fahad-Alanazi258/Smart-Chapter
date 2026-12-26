@@ -82,7 +82,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## My Role
 
-Part of a 5-member team. Focus areas:
+Team lead of a 5-member team, and main contact for the project supervisors. Focus areas:
 
 - AI API integration (Groq + Gemini fallback)
 - Node.js / MongoDB backend
